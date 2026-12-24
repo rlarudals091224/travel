@@ -1,0 +1,88 @@
+// 관광지 목록 (cost: 1인 기준 예상 입장료·체험비, 원)
+export const CATEGORIES = ['역사', '자연', '음식', '체험', '쇼핑'];
+
+export const PLACES = [
+  {
+    id: 'gyeongbok',
+    name: '경복궁',
+    region: '서울',
+    category: '역사',
+    cost: 3000,
+    time: '2~3시간',
+    emoji: '🏯',
+    description: '조선 왕조의 중심 궁궐로, 수문장 교대식을 볼 수 있어요.',
+  },
+  {
+    id: 'namsan',
+    name: '남산서울타워',
+    region: '서울',
+    category: '자연',
+    cost: 16000,
+    time: '1~2시간',
+    emoji: '🗼',
+    description: '서울 시내를 한눈에 내려다볼 수 있는 전망 명소입니다.',
+  },
+  {
+    id: 'gwangjang',
+    name: '광장시장',
+    region: '서울',
+    category: '음식',
+    cost: 15000,
+    time: '1~2시간',
+    emoji: '🥟',
+    description: '빈대떡, 마약김밥 등 다양한 길거리 음식을 맛볼 수 있어요.',
+  },
+  {
+    id: 'haeundae',
+    name: '해운대 해수욕장',
+    region: '부산',
+    category: '자연',
+    cost: 0,
+    time: '2~3시간',
+    emoji: '🏖️',
+    description: '넓고 긴 백사장과 맑은 바다가 있는 부산의 대표 해변입니다.',
+  },
+  {
+    id: 'jagalchi',
+    name: '자갈치시장',
+    region: '부산',
+    category: '음식',
+    cost: 20000,
+    time: '1~2시간',
+    emoji: '🐟',
+    description: '신선한 해산물을 사고 바로 구워 먹을 수 있는 시장입니다.',
+  },
+  {
+    id: 'jeju-olle',
+    name: '제주 올레길',
+    region: '제주',
+    category: '체험',
+    cost: 0,
+    time: '반나절',
+    emoji: '🥾',
+    description: '바다와 오름 사이를 걷는 제주의 대표 걷기 여행길입니다.',
+  },
+  {
+    id: 'hallasan',
+    name: '한라산 국립공원',
+    region: '제주',
+    category: '자연',
+    cost: 0,
+    time: '4~6시간',
+    emoji: '⛰️',
+    description: '우리나라 최고봉으로, 사계절 다른 풍경을 볼 수 있어요.',
+  },
+  {
+    id: 'dongdaemun',
+    name: '동대문 디자인 플라자',
+    region: '서울',
+    category: '쇼핑',
+    cost: 0,
+    time: '1~2시간',
+    emoji: '🛍️',
+    description: '건축물 구경과 독특한 디자인 소품 쇼핑을 함께 즐길 수 있어요.',
+  },
+];
+
+// id로 관광지를 빠르게 찾기 위한 객체
+export const PLACE_MAP = Object.fromEntries(PLACES.map((place) => [place.id, place]));
