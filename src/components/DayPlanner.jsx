@@ -1,8 +1,12 @@
 import { useState } from 'react';
+import { ArrowDown, ArrowUp, MapPin, Trash2, X } from 'lucide-react';
 import { PLACE_MAP } from '../data/places';
 import { formatWon } from '../utils/format';
+import { CATEGORY_ICONS } from '../utils/icons';
 
+// view: 'plan'이면 일정 타임라인, 'expense'이면 경비 입력과 합계를 보여줍니다.
 export default function DayPlanner({
+  view,
   dayNumber,
   date,
   day,
@@ -26,36 +30,50 @@ export default function DayPlanner({
     setAmount('');
   };
 
+  if (view === 'plan') {
+    return (
+      <div className="day-planner">
+        <h3>{dayNumber}일차 · {date}</h3>
+        <h4>일정</h4>
+        {day.placeIds.length === 0 ? (
+          <p className="muted empty">검색 탭에서 관광지를 골라 일정에 추가해 보세요.</p>
+        ) : (
+          <ol className="timeline">
+            {day.placeIds.map((id, i) => {
+              const place = PLACE_MAP[id];
+              if (!place) return null;
+              const Icon = CATEGORY_ICONS[place.category] ?? MapPin;
+              return (
+                <li key={id} className="timeline-item">
+                  <span className="order">{i + 1}</span>
+                  <Icon size={20} className="timeline-icon" aria-hidden="true" />
+                  <div className="timeline-body">
+                    <strong>{place.name}</strong>
+                    <small>{place.time} · {formatWon(place.cost)}</small>
+                  </div>
+                  <div className="timeline-actions">
+                    <button type="button" aria-label="위로 이동" onClick={() => onMove(i, -1)} disabled={i === 0}>
+                      <ArrowUp size={16} aria-hidden="true" />
+                    </button>
+                    <button type="button" aria-label="아래로 이동" onClick={() => onMove(i, 1)} disabled={i === day.placeIds.length - 1}>
+                      <ArrowDown size={16} aria-hidden="true" />
+                    </button>
+                    <button type="button" className="danger" aria-label="일정에서 삭제" onClick={() => onRemovePlace(i)}>
+                      <Trash2 size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="day-planner">
       <h3>{dayNumber}일차 · {date}</h3>
-
-      <h4>일정</h4>
-      {day.placeIds.length === 0 ? (
-        <p className="muted empty">왼쪽에서 관광지를 골라 일정에 추가해 보세요.</p>
-      ) : (
-        <ol className="timeline">
-          {day.placeIds.map((id, i) => {
-            const place = PLACE_MAP[id];
-            if (!place) return null;
-            return (
-              <li key={id} className="timeline-item">
-                <span className="order">{i + 1}</span>
-                <div className="timeline-body">
-                  <strong>{place.emoji} {place.name}</strong>
-                  <small>{place.time} · {formatWon(place.cost)}</small>
-                </div>
-                <div className="timeline-actions">
-                  <button type="button" aria-label="위로 이동" onClick={() => onMove(i, -1)} disabled={i === 0}>▲</button>
-                  <button type="button" aria-label="아래로 이동" onClick={() => onMove(i, 1)} disabled={i === day.placeIds.length - 1}>▼</button>
-                  <button type="button" className="danger" onClick={() => onRemovePlace(i)}>삭제</button>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      )}
-
       <h4>추가 경비</h4>
       <form className="expense-form" onSubmit={handleSubmit}>
         <input
@@ -73,7 +91,7 @@ export default function DayPlanner({
           onChange={(e) => setAmount(e.target.value)}
           aria-label="경비 금액"
         />
-        <button type="submit">추가</button>
+        <button type="submit" className="primary">추가</button>
       </form>
 
       {day.expenses.length > 0 && (
@@ -82,7 +100,9 @@ export default function DayPlanner({
             <li key={e.id}>
               <span>{e.name}</span>
               <span>{formatWon(e.amount)}</span>
-              <button type="button" className="danger" aria-label={`${e.name} 삭제`} onClick={() => onRemoveExpense(e.id)}>✕</button>
+              <button type="button" className="danger" aria-label={`${e.name} 삭제`} onClick={() => onRemoveExpense(e.id)}>
+                <X size={16} aria-hidden="true" />
+              </button>
             </li>
           ))}
         </ul>

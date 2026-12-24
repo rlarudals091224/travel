@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>로고 3 - 캐리어형</title>
+  <rect width="240" height="240" rx="24" fill="#faf9fc"/>
+  <path d="M92 80 v-12 a8 8 0 0 1 8 -8 h40 a8 8 0 0 1 8 8 v12" fill="none" stroke="#5c1680" stroke-width="7" stroke-linecap="round"/>
+  <rect x="66" y="80" width="108" height="100" rx="18" fill="#5c1680"/>
+  <rect x="82" y="100" width="76" height="6" rx="3" fill="#8b5cf6"/>
+  <rect x="82" y="116" width="76" height="6" rx="3" fill="#8b5cf6"/>
+  <circle cx="84" cy="188" r="8" fill="#1f1b24"/>
+  <circle cx="156" cy="188" r="8" fill="#1f1b24"/>
+  <text x="120" y="226" text-anchor="middle" font-family="Malgun Gothic, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f1b24">여행 플래너</text>
+</svg>

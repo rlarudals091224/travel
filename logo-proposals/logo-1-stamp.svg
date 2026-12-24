@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>로고 1 - 여권 스탬프형</title>
+  <rect width="240" height="240" rx="24" fill="#faf9fc"/>
+  <circle cx="120" cy="120" r="88" fill="none" stroke="#5c1680" stroke-width="6"/>
+  <circle cx="120" cy="120" r="70" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4 6"/>
+  <path id="ring" d="M 120,120 m -54,0 a 54,54 0 1,1 108,0 a 54,54 0 1,1 -108,0" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#5c1680" letter-spacing="4">
+    <textPath href="#ring" startOffset="0">TRAVEL · PLANNER ·</textPath>
+  </text>
+  <path d="M120 78 c-14 0 -24 11 -24 24 c0 18 24 40 24 40 s24-22 24-40 c0-13-10-24-24-24z" fill="#5c1680"/>
+  <circle cx="120" cy="102" r="8" fill="#faf9fc"/>
+</svg>

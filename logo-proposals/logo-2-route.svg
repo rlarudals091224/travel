@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>로고 2 - 길 따라가기형</title>
+  <rect width="240" height="240" rx="24" fill="#faf9fc"/>
+  <circle cx="50" cy="170" r="10" fill="#8b5cf6"/>
+  <path d="M50 170 C 90 200, 80 120, 120 130 S 170 80, 190 70" fill="none" stroke="#5c1680" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <path d="M190 40 c-14 0 -24 11 -24 24 c0 18 24 40 24 40 s24-22 24-40 c0-13-10-24-24-24z" fill="#5c1680"/>
+  <circle cx="190" cy="64" r="8" fill="#faf9fc"/>
+  <text x="120" y="222" text-anchor="middle" font-family="Malgun Gothic, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f1b24">여행 플래너</text>
+</svg>

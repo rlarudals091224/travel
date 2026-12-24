@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>로고 4 - 나침반형</title>
+  <rect width="240" height="240" rx="24" fill="#faf9fc"/>
+  <circle cx="120" cy="110" r="72" fill="#ffffff" stroke="#5c1680" stroke-width="6"/>
+  <circle cx="120" cy="110" r="60" fill="none" stroke="#e7e3ee" stroke-width="2"/>
+  <polygon points="120,44 136,110 120,96" fill="#5c1680"/>
+  <polygon points="120,176 104,110 120,124" fill="#8b5cf6"/>
+  <polygon points="176,110 120,94 130,110" fill="#c4b5fd" opacity="0"/>
+  <circle cx="120" cy="110" r="6" fill="#1f1b24"/>
+  <text x="120" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#5c1680">N</text>
+  <text x="120" y="222" text-anchor="middle" font-family="Malgun Gothic, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f1b24">여행 플래너</text>
+</svg>
